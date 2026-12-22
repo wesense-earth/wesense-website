@@ -37,7 +37,7 @@ jobs:
         working-directory: firmware
         run: |
           gh release download -R wesense-earth/wesense-sensor-firmware -p '*' -D release
-          npm install --no-save --ignore-scripts esp-web-tools@10.5.2
+          npm install --prefix . --no-save --ignore-scripts esp-web-tools@10.5.2
           python3 tools/package.py site release ../dist/flasher
         env:
           GH_TOKEN: ${{ github.token }}
