@@ -17,6 +17,7 @@ const SITE_LINKS = [
   { label: 'Vision', href: '#vision' },
   { label: 'Roadmap', href: '#roadmap' },
   { label: 'Contribute', href: '#contribute' },
+  { label: 'Flasher', href: '/flasher/' },
   { label: 'Docs', href: 'https://docs.wesense.earth' },
 ];
 

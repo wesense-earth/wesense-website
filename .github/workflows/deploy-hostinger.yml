@@ -27,6 +27,21 @@ jobs:
       - name: Build
         run: npm run build
 
+      # /flasher: the page from the firmware repo, serving the latest release's images
+      - uses: actions/checkout@v7
+        with:
+          repository: wesense-earth/wesense-sensor-firmware
+          path: firmware
+
+      - name: Add the web flasher
+        working-directory: firmware
+        run: |
+          gh release download -R wesense-earth/wesense-sensor-firmware -p '*' -D release
+          npm install --no-save --ignore-scripts esp-web-tools@10.5.2
+          python3 tools/package.py site release ../dist/flasher
+        env:
+          GH_TOKEN: ${{ github.token }}
+
       - name: Deploy to deploy branch
         uses: peaceiris/actions-gh-pages@v4
         with:
