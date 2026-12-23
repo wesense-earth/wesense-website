@@ -1,5 +1,5 @@
 // The settings page: reads and writes a board's settings over USB serial (protocol: src/settings.h).
-import { BOARDS, BOARD_KEYS, PER_SENSOR, SECRETS, harmless, GROUPS } from './fields.js?v=b497a80b';
+import { BOARDS, BOARD_KEYS, PER_SENSOR, SECRETS, harmless, GROUPS } from './fields.js?v=2b9a6dde';
 
 const $ = (id) => document.getElementById(id);
 const el = (tag, props = {}, ...children) => {
@@ -226,7 +226,7 @@ async function command(text, tries = 1, wait = 30000, waiting = () => {}) {   //
 
 $('connect').addEventListener('click', async () => {
   try {
-    if (!navigator.serial) throw new Error('this browser cannot talk to USB devices; use Chrome or Edge');
+    if (!navigator.serial) throw new Error('this browser cannot talk to USB devices; use Brave, Firefox, Edge, Opera or Chrome on a computer');
     regions ??= await (await fetch('regions.json')).json();
     const port = await navigator.serial.requestPort();
     await port.open({ baudRate: 115200 });

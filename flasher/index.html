@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>WeSense flasher</title>
-<link rel="stylesheet" href="style.css?v=b497a80b">
+<link rel="stylesheet" href="style.css?v=2b9a6dde">
 <script type="module" src="esp-web-tools/install-button.js"></script>
-<script type="module" src="settings.js?v=b497a80b"></script>
+<script type="module" src="settings.js?v=2b9a6dde"></script>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Inter:wght@400;500&family=JetBrains+Mono&display=swap" rel="stylesheet">
   <script>
     // wesense.earth remembers the theme under this key; this page shares it
@@ -40,7 +40,8 @@
   </header>
 <main>
   <h1>WeSense flasher</h1>
-  <p class="lead">Put WeSense firmware on an ESP32 board, straight from Chrome or Edge on a computer.</p>
+  <p class="lead">Put WeSense firmware on an ESP32 board, straight from your web browser.</p>
+  <p class="lead">Requires a computer with a browser that supports Web Serial, such as Brave, Firefox (version 151 or newer), Edge, Opera or Chrome. Apple Safari, and browsers on iPhone and iPad, do not have it. <a href="https://caniuse.com/web-serial">Full list of compatible browsers</a>.</p>
 
   <div class="steps">
     <section class="step" id="step-device">
@@ -63,7 +64,7 @@
       <button id="no-flash" type="button" disabled>Flash</button>
       <esp-web-install-button id="install" hidden>
         <button slot="activate">Flash</button>
-        <span slot="unsupported">This browser cannot talk to USB devices. Use Chrome or Edge on a computer.</span>
+        <span slot="unsupported">This browser cannot talk to USB devices. Use Brave, Firefox, Edge, Opera or Chrome on a computer.</span>
         <span slot="not-allowed">Open this page over https.</span>
       </esp-web-install-button>
       <h3>Flash</h3>
