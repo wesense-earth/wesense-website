@@ -1,5 +1,5 @@
 // The settings page: reads and writes a board's settings over USB serial (protocol: src/settings.h).
-import { BOARDS, BOARD_KEYS, PER_SENSOR, SECRETS, harmless, GROUPS } from './fields.js?v=55ff9846';
+import { BOARDS, BOARD_KEYS, PER_SENSOR, SECRETS, harmless, GROUPS } from './fields.js?v=123b2331';
 
 const $ = (id) => document.getElementById(id);
 const el = (tag, props = {}, ...children) => {
@@ -18,6 +18,9 @@ let need = '';   // the setting a starting board last said it lacks
 // ---- Steps 1 to 3: device, firmware, flash ----
 let boardId = '', version = '';
 const board = () => BOARDS.find((b) => b.id === boardId);
+
+// In the viewer's own time, naming the zone, as the map does.
+const localTime = (iso) => new Intl.DateTimeFormat([], { day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit', timeZoneName: 'short' }).format(new Date(iso));
 
 function step() {
   const ready = Boolean(board() && version);
@@ -57,7 +60,7 @@ async function listVersions() {
     const own = versions.filter((v) => v.channel === channel);
     const group = el('details', { open: own.includes(versions[0]) }, el('summary', {}, `${title} (${own.length || 'none yet'})`));
     for (const v of own) {
-      const choice = el('button', { type: 'button', className: 'choice row' }, v.version, el('small', {}, v === versions[0] ? `${v.date}, newest` : v.date));
+      const choice = el('button', { type: 'button', className: 'choice row' }, v.version, el('small', {}, v === versions[0] ? `${localTime(v.date)}, newest` : localTime(v.date)));
       choice.addEventListener('click', () => {
         version = v.version;
         flashed = null;
