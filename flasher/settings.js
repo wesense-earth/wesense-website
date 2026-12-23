@@ -1,5 +1,5 @@
 // The settings page: reads and writes a board's settings over USB serial (protocol: src/settings.h).
-import { BOARDS, BOARD_KEYS, PER_SENSOR, SECRETS, harmless, GROUPS } from './fields.js?v=8c893c99';
+import { BOARDS, BOARD_KEYS, PER_SENSOR, SECRETS, harmless, GROUPS } from './fields.js?v=b497a80b';
 
 const $ = (id) => document.getElementById(id);
 const el = (tag, props = {}, ...children) => {
@@ -23,7 +23,7 @@ function step() {
   $('install').hidden = !ready;
   $('no-flash').hidden = ready;
   if (ready) $('install').manifest = `firmware/${version}/manifest-${board().env}.json`;
-  for (const [id, current] of [['step-device', !board()], ['step-firmware', board() && !version], ['step-flash', ready]]) $(id).classList.toggle('current', current);
+  for (const [id, current] of [['step-device', !board()], ['step-firmware', Boolean(board() && !version)], ['step-flash', ready]]) $(id).classList.toggle('current', current);
 }
 
 function chooseBoard(id) {
