@@ -46,7 +46,7 @@ jobs:
       - name: Add the web flasher
         working-directory: firmware
         run: |
-          npm install --prefix . --no-save --ignore-scripts esp-web-tools@10.5.2
+          npm install --prefix . --no-save --ignore-scripts esptool-js@0.7.1
           python3 tools/package.py site releases ../dist/flasher
 
       - uses: actions/upload-artifact@v7
