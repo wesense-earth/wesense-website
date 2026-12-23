@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>WeSense flasher</title>
-<link rel="stylesheet" href="style.css?v=8c8715cb">
-<script type="module" src="settings.js?v=8c8715cb"></script>
+<link rel="stylesheet" href="style.css?v=43b66f50">
+<script type="module" src="settings.js?v=43b66f50"></script>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Inter:wght@400;500&family=JetBrains+Mono&display=swap" rel="stylesheet">
   <script>
     // wesense.earth remembers the theme under this key; this page shares it
@@ -92,6 +92,8 @@
     <form method="dialog"><button class="quiet">Cancel</button></form>
   </dialog>
 
+  <p id="status" role="status"></p>
+
   <form id="settings" hidden>
     <h2>Settings</h2>
     <div id="fields"></div>
@@ -105,7 +107,7 @@
     </fieldset>
   </form>
   <details id="log-box" hidden>
-    <summary>Messages from the board</summary>
+    <summary>Serial console</summary>
     <div class="log-tools">
       <label class="inline"><input type="checkbox" id="autoscroll" checked> Autoscroll</label>
       <div class="buttons">
@@ -117,7 +119,6 @@
     </div>
     <pre id="log" tabindex="0"></pre>
   </details>
-  <p id="status" role="status"></p>
 
   <dialog id="confirm-flash">
     <h3>Flash this board?</h3>

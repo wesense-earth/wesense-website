@@ -1,5 +1,5 @@
 // The settings page: reads and writes a board's settings over USB serial (protocol: src/settings.h).
-import { BOARDS, BOARD_KEYS, PER_SENSOR, SECRETS, harmless, GROUPS } from './fields.js?v=8c8715cb';
+import { BOARDS, BOARD_KEYS, PER_SENSOR, SECRETS, harmless, GROUPS } from './fields.js?v=43b66f50';
 
 const $ = (id) => document.getElementById(id);
 const el = (tag, props = {}, ...children) => {
@@ -281,6 +281,7 @@ async function connect(done = '') {
   try {
     regions ??= await (await fetch('regions.json')).json();
     await openLink();
+    $('status').scrollIntoView({ behavior: 'smooth', block: 'center' });
     const reply = await command('get', 60, 3000, (s) => say(`${done}Waiting for the board to answer (${s} s). It can take a moment for the board to restart.`));
     await sleep(500);
     const values = {};
