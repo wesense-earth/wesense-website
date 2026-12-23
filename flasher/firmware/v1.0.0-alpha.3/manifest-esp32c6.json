@@ -1,7 +1,6 @@
 {
   "name": "WeSense sensor",
   "version": "v1.0.0-alpha.3",
-  "new_install_prompt_erase": true,
   "builds": [
     {
       "chipFamily": "ESP32-C6",
