@@ -29,16 +29,16 @@ jobs:
       - name: Build
         run: npm run build
 
-      # /flasher: the page from the firmware repo, serving the latest release's images
+      # /flasher: the page from the firmware repo, offering every signed release
       - uses: actions/checkout@v7
         with:
           repository: wesense-earth/wesense-sensor-firmware
           path: firmware
           persist-credentials: false
 
-      - name: Download the latest firmware release
+      - name: Download every signed firmware release
         working-directory: firmware
-        run: gh release download -R wesense-earth/wesense-sensor-firmware -p '*' -D release
+        run: python3 tools/package.py fetch releases
         env:
           GH_TOKEN: ${{ github.token }}
 
@@ -47,7 +47,7 @@ jobs:
         working-directory: firmware
         run: |
           npm install --prefix . --no-save --ignore-scripts esp-web-tools@10.5.2
-          python3 tools/package.py site release ../dist/flasher
+          python3 tools/package.py site releases ../dist/flasher
 
       - uses: actions/upload-artifact@v7
         with:
