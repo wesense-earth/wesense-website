@@ -1,0 +1,28 @@
+{
+  "name": "WeSense sensor",
+  "version": "v1.0.0-alpha.2",
+  "new_install_prompt_erase": true,
+  "builds": [
+    {
+      "chipFamily": "ESP32-C6",
+      "parts": [
+        {
+          "path": "wesense-esp32c6-bootloader.bin",
+          "offset": 0
+        },
+        {
+          "path": "wesense-esp32c6-partitions.bin",
+          "offset": 32768
+        },
+        {
+          "path": "wesense-esp32c6-boot_app0.bin",
+          "offset": 57344
+        },
+        {
+          "path": "wesense-esp32c6-app.bin",
+          "offset": 65536
+        }
+      ]
+    }
+  ]
+}
