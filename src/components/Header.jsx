@@ -7,6 +7,7 @@ const APP_LINKS = [
   { label: 'Dashboard', href: 'https://map.wesense.earth/#dashboard' },
   { label: 'Map', href: 'https://map.wesense.earth/#map' },
   { label: 'Stats', href: 'https://map.wesense.earth/#stats' },
+  { label: 'Visualisations', href: 'https://map.wesense.earth/#visualisations' },
 ];
 
 const SITE_LINKS = [
