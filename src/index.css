@@ -336,6 +336,14 @@ section {
   opacity: 1;
 }
 
+/* Not enough room for the section links below 1400 px: keep the app views,
+   Home, Flasher and Docs (as on the docs site) */
+@media (min-width: 992px) and (max-width: 1399.98px) {
+  .navbar .nav-site-links .nav-link[href^="#"]:not([href="#home"]) {
+    display: none;
+  }
+}
+
 @media (max-width: 991.98px) {
   .navbar .nav-app-links {
     margin-left: 0;
