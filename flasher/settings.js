@@ -1,6 +1,6 @@
 // The settings page: reads and writes a board's settings over USB serial (protocol: src/settings.h).
-import { PUBLIC_LOGIN, wantsPublicLogin, BOARDS, BOARD_KEYS, PER_SENSOR, SECRETS, KEEP_IF_EMPTY, harmless, loraSfProblem, GROUPS } from './fields.js?v=40778440';
-import { newOwnerKey, publicKey } from './owner.js?v=40778440';
+import { PUBLIC_LOGIN, wantsPublicLogin, BOARDS, BOARD_KEYS, PER_SENSOR, SECRETS, KEEP_IF_EMPTY, harmless, loraSfProblem, GROUPS } from './fields.js?v=d63b92f2';
+import { newOwnerKey, publicKey } from './owner.js?v=d63b92f2';
 
 const $ = (id) => document.getElementById(id);
 const el = (tag, props = {}, ...children) => {
@@ -45,7 +45,7 @@ function chooseBoard(id) {
 }
 
 for (const b of BOARDS) {
-  const choice = el('button', { type: 'button', className: 'choice' }, el('img', { src: b.image, alt: '', width: 64, height: 64 }), b.name);
+  const choice = el('button', { type: 'button', className: 'choice' }, el('img', { src: b.image, alt: '', width: 150, height: 150 }), b.name);
   choice.addEventListener('click', () => { $('devices').close(); chooseBoard(b.id); });
   $('device-list').append(choice);
 }
