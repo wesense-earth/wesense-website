@@ -48,4 +48,10 @@
   ExpiresByType text/x-javascript "access plus 1 month"
   ExpiresByType image/x-icon "access plus 1 year"
   ExpiresDefault "access plus 2 days"
+  # The menu every WeSense site loads: a change has to reach them all quickly
+  <Files "menu.js">
+    ExpiresByType application/javascript "access plus 5 minutes"
+    ExpiresByType text/javascript "access plus 5 minutes"
+    ExpiresByType application/x-javascript "access plus 5 minutes"
+  </Files>
 </IfModule>
