@@ -1,7 +1,8 @@
 // Commands for the boards that have the owner's keys. They are signed here; the station only passes
 // them on, so a key never leaves the browser.
-import { ownerKey, signCommand, topicMac, boardLabel } from './owner.js?v=508ea7cc';
-import { GROUPS, readReply } from './commands.js?v=508ea7cc';
+import { ownerKey, signCommand, topicMac, boardLabel } from './owner.js?v=40778440';
+import { pictureFor } from './fields.js?v=40778440';
+import { GROUPS, readReply } from './commands.js?v=40778440';
 
 const $ = (id) => document.getElementById(id);
 const say = (text) => { $('says').textContent = text; };
@@ -112,6 +113,7 @@ function drawBoards() {
     tick.addEventListener('change', () => { if (tick.checked) ticked.add(board.topic); else ticked.delete(board.topic); draw(); });
     const about = [`firmware ${board.version}`, ago(board.seen), keys.length > 1 && board.key.name].filter(Boolean).join(' · ');
     return element('li', {}, element('label', {}, tick,
+      element('img', { src: pictureFor(board.board), alt: '' }),
       element('span', {}, element('strong', { textContent: boardLabel(board) }), element('small', { textContent: about }))),
     resultBox(board.topic));
   }));

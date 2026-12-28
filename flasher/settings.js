@@ -1,6 +1,6 @@
 // The settings page: reads and writes a board's settings over USB serial (protocol: src/settings.h).
-import { PUBLIC_LOGIN, wantsPublicLogin, BOARDS, BOARD_KEYS, PER_SENSOR, SECRETS, KEEP_IF_EMPTY, harmless, loraSfProblem, GROUPS } from './fields.js?v=508ea7cc';
-import { newOwnerKey, publicKey } from './owner.js?v=508ea7cc';
+import { PUBLIC_LOGIN, wantsPublicLogin, BOARDS, BOARD_KEYS, PER_SENSOR, SECRETS, KEEP_IF_EMPTY, harmless, loraSfProblem, GROUPS } from './fields.js?v=40778440';
+import { newOwnerKey, publicKey } from './owner.js?v=40778440';
 
 const $ = (id) => document.getElementById(id);
 const el = (tag, props = {}, ...children) => {
