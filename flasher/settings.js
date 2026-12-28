@@ -1,6 +1,6 @@
 // The settings page: reads and writes a board's settings over USB serial (protocol: src/settings.h).
-import { PUBLIC_LOGIN, wantsPublicLogin, BOARDS, BOARD_KEYS, PER_SENSOR, SECRETS, KEEP_IF_EMPTY, harmless, loraSfProblem, GROUPS } from './fields.js?v=40187d17';
-import { newOwnerKey, publicKey } from './owner.js?v=40187d17';
+import { PUBLIC_LOGIN, wantsPublicLogin, BOARDS, BOARD_KEYS, PER_SENSOR, SECRETS, KEEP_IF_EMPTY, harmless, loraSfProblem, GROUPS } from './fields.js?v=6f340532';
+import { newOwnerKey, publicKey } from './owner.js?v=6f340532';
 
 const $ = (id) => document.getElementById(id);
 const el = (tag, props = {}, ...children) => {
@@ -150,7 +150,8 @@ function control(key, choices, value) {
     return select;
   }
   if (SECRETS.includes(key)) {
-    return el('input', { name: key, type: 'password', autocomplete: 'off', placeholder: value === '*' ? 'set (leave empty to keep)' : 'not set' });
+    return el('input', { name: key, type: 'password', autocomplete: 'off', // An AppEUI of all zeros is a real value, though the board does not mark it as set.
+      placeholder: value === '*' ? 'set (leave empty to keep)' : key === 'app_eui' ? 'all zeros (leave empty to keep)' : 'not set' });
   }
   // The board shows a stored key as *, which is not a value to send back.
   return el('input', { name: key, value: value === '*' ? '' : value });
