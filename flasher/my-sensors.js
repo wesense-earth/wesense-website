@@ -1,6 +1,6 @@
 // Commands for the boards that have this owner key. They are signed here; the station only passes
 // them on, so the key never leaves the browser.
-import { publicKey, signCommand, topicMac } from './owner.js?v=1c110a85';
+import { publicKey, signCommand, topicMac } from './owner.js?v=40187d17';
 
 const $ = (id) => document.getElementById(id);
 const say = (text) => { $('says').textContent = text; };
