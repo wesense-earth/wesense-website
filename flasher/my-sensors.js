@@ -1,8 +1,8 @@
 // Commands for the boards that have the owner's keys. They are signed here; the station only passes
 // them on, so a key never leaves the browser.
-import { ownerKey, signCommand, topicMac, boardLabel } from './owner.js?v=0f8d9ceb';
-import { pictureFor } from './fields.js?v=0f8d9ceb';
-import { GROUPS, readReply, waitingText } from './commands.js?v=0f8d9ceb';
+import { ownerKey, signCommand, topicMac, boardLabel } from './owner.js?v=36b23f72';
+import { pictureFor } from './fields.js?v=36b23f72';
+import { GROUPS, readReply, waitingText } from './commands.js?v=36b23f72';
 
 const $ = (id) => document.getElementById(id);
 const say = (text) => { $('says').textContent = text; };
@@ -114,7 +114,7 @@ function resultBox(topic) {
       box.append(element('dl', {}, ...result.facts.flatMap(([name, value]) => [element('dt', { textContent: name }), element('dd', { textContent: value })])));
     } else if (result.text) box.append(element('p', { textContent: result.text }));
     return box;
-  }));
+  }), element('li', {}, button('Clear log', () => { results.delete(topic); save(); drawBoards(); }, { className: 'quiet' })));
 }
 
 function drawBoards() {
