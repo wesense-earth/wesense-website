@@ -1,8 +1,8 @@
 // Commands for the boards that have the owner's keys. They are signed here; the station only passes
 // them on, so a key never leaves the browser.
-import { ownerKey, signCommand, topicMac, boardLabel } from './owner.js?v=f20cdbe5';
-import { pictureFor } from './fields.js?v=f20cdbe5';
-import { GROUPS, readReply, waitingText, updateOutcome } from './commands.js?v=f20cdbe5';
+import { ownerKey, signCommand, topicMac, boardLabel } from './owner.js?v=dc0f9e68';
+import { pictureFor } from './fields.js?v=dc0f9e68';
+import { GROUPS, readReply, waitingText, updateOutcome } from './commands.js?v=dc0f9e68';
 
 const $ = (id) => document.getElementById(id);
 const say = (text) => { $('says').textContent = text; };

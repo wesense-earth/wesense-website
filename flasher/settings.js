@@ -1,6 +1,6 @@
 // The settings page: reads and writes a board's settings over USB serial (protocol: src/settings.h).
-import { PUBLIC_LOGIN, wantsPublicLogin, BOARDS, BOARD_KEYS, PER_SENSOR, SECRETS, KEEP_IF_EMPTY, harmless, loraSfProblem, GROUPS } from './fields.js?v=f20cdbe5';
-import { newOwnerKey, publicKey } from './owner.js?v=f20cdbe5';
+import { PUBLIC_LOGIN, wantsPublicLogin, BOARDS, BOARD_KEYS, PER_SENSOR, SECRETS, KEEP_IF_EMPTY, harmless, loraSfProblem, GROUPS } from './fields.js?v=dc0f9e68';
+import { newOwnerKey, publicKey } from './owner.js?v=dc0f9e68';
 
 const $ = (id) => document.getElementById(id);
 const el = (tag, props = {}, ...children) => {
@@ -48,6 +48,14 @@ for (const b of BOARDS) {
   const choice = el('button', { type: 'button', className: 'choice' }, el('img', { src: b.image, alt: '', width: 150, height: 150 }), b.name);
   choice.addEventListener('click', () => { $('devices').close(); chooseBoard(b.id); });
   $('device-list').append(choice);
+}
+// A click on the dimmed page around a popup closes it. Not closedby="any", which Safari lacks.
+for (const dialog of document.querySelectorAll('dialog')) {
+  dialog.addEventListener('click', (e) => {
+    const box = dialog.getBoundingClientRect();
+    const outside = e.clientX < box.left || e.clientX > box.right || e.clientY < box.top || e.clientY > box.bottom;
+    if (e.target === dialog && outside) dialog.close();
+  });
 }
 $('pick-device').addEventListener('click', () => $('devices').showModal());
 $('pick-firmware').addEventListener('click', () => $('versions').showModal());
