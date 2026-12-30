@@ -1,6 +1,6 @@
 // The settings page: reads and writes a board's settings over USB serial (protocol: src/settings.h).
-import { PUBLIC_LOGIN, wantsPublicLogin, BOARDS, BOARD_KEYS, PER_SENSOR, SECRETS, KEEP_IF_EMPTY, harmless, loraSfProblem, GROUPS } from './fields.js?v=413bb1b2';
-import { newOwnerKey, publicKey } from './owner.js?v=413bb1b2';
+import { PUBLIC_LOGIN, wantsPublicLogin, BOARDS, BOARD_KEYS, PER_SENSOR, SECRETS, KEEP_IF_EMPTY, harmless, loraSfProblem, GROUPS } from './fields.js?v=691c9b97';
+import { newOwnerKey, publicKey } from './owner.js?v=691c9b97';
 
 const $ = (id) => document.getElementById(id);
 const el = (tag, props = {}, ...children) => {
@@ -189,7 +189,6 @@ function show(values) {
   $('fields').replaceChildren(...sections, ...hidden);
   $('settings').hidden = false;
   listRegions();
-  applyBoard();
 }
 
 // Highlights every field that differs from what the board holds.
@@ -320,6 +319,8 @@ async function connect(done = '', port) {
       else if (line.includes('=')) values[line.slice(4, line.indexOf('='))] = line.slice(line.indexOf('=') + 1);
     }
     show(values);
+    // A board already set up keeps its own type unless it was just flashed as another one.
+    if (done || !values.country) applyBoard();
     $('own-says').textContent = '';
     $('connect').hidden = true;
     const saved = JSON.parse(localStorage.getItem(CACHE) ?? '{}').values;
@@ -536,5 +537,4 @@ $('settings').addEventListener('submit', async (event) => {
 
 const before = JSON.parse(localStorage.getItem(CACHE) ?? '{}');
 $('keep').checked = before.passwords ?? false;
-chooseBoard(before.board);
 step();
