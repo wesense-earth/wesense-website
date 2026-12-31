@@ -1,5 +1,10 @@
 [
   {
+    "version": "v1.0.0-alpha.25",
+    "channel": "alpha",
+    "date": "2026-12-31T23:16:45Z"
+  },
+  {
     "version": "v1.0.0-alpha.24",
     "channel": "alpha",
     "date": "2026-12-30T10:08:50Z"
