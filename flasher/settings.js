@@ -1,6 +1,6 @@
 // The settings page: reads and writes a board's settings over USB serial (protocol: src/settings.h).
-import { PUBLIC_LOGIN, wantsPublicLogin, BOARDS, BOARD_KEYS, PER_SENSOR, SECRETS, KEEP_IF_EMPTY, harmless, loraSfProblem, GROUPS } from './fields.js?v=40058899';
-import { newOwnerKey, publicKey } from './owner.js?v=40058899';
+import { PUBLIC_LOGIN, wantsPublicLogin, BOARDS, BOARD_KEYS, PER_SENSOR, SECRETS, KEEP_IF_EMPTY, harmless, loraSfProblem, GROUPS } from './fields.js?v=e8634949';
+import { newOwnerKey, publicKey } from './owner.js?v=e8634949';
 
 const $ = (id) => document.getElementById(id);
 const el = (tag, props = {}, ...children) => {
@@ -196,6 +196,7 @@ function mark() {
   for (const input of $('fields').querySelectorAll('label input, label select')) {
     const secret = KEEP_IF_EMPTY.includes(input.name);
     input.closest('label').classList.toggle('pending', (!secret || input.value !== '') && input.value !== original[input.name]);
+    input.closest('label').classList.toggle('danger', input.name === 'update_mode' && input.value === '0');
   }
 }
 
@@ -502,11 +503,22 @@ $('load-file').addEventListener('change', async (event) => {
   event.target.value = '';
 });
 
+// Updates set to Never cannot be undone from afar, so saving that asks first.
+function confirmNever() {
+  const dialog = $('confirm-never');
+  dialog.returnValue = '';
+  dialog.showModal();
+  return new Promise((resolve) => dialog.addEventListener('close', () => resolve(dialog.returnValue === 'yes'), { once: true }));
+}
+
 $('settings').addEventListener('submit', async (event) => {
   event.preventDefault();
   const form = $('settings').elements;
   const problem = loraSfProblem(form.lora_region?.value, form.lora_sf?.value);
   if (problem) return say(problem);
+  if (form.update_mode?.value === '0' && original.update_mode !== '0' && !await confirmNever()) {
+    return say('Nothing saved. Choose another "Update over WiFi" setting, then save.');
+  }
   remember();
   let saved = 0;
   $('save').disabled = true;

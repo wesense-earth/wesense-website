@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>WeSense flasher</title>
-<link rel="stylesheet" href="style.css?v=40058899">
-<script type="module" src="settings.js?v=40058899"></script>
+<link rel="stylesheet" href="style.css?v=e8634949">
+<script type="module" src="settings.js?v=e8634949"></script>
 <script defer src="https://wesense.earth/menu.js"></script>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Inter:wght@400;500&family=JetBrains+Mono&display=swap" rel="stylesheet">
   <script>
@@ -131,6 +131,16 @@
     <form method="dialog" class="buttons">
       <button value="no" class="quiet" autofocus>Cancel</button>
       <button id="flash-yes" type="button">Flash</button>
+    </form>
+  </dialog>
+
+  <dialog id="confirm-never" class="danger">
+    <h3>Turn updates off for good?</h3>
+    <p>This sensor will never update over WiFi, and My sensors cannot turn updates back on. The only way back is to plug it into a computer by USB, wherever it is mounted.</p>
+    <p>To update only when you choose, pick <strong>Only when I ask</strong> instead.</p>
+    <form method="dialog" class="buttons">
+      <button value="no" autofocus>Cancel</button>
+      <button value="yes" class="quiet">Turn updates off</button>
     </form>
   </dialog>
 
